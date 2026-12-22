@@ -21,7 +21,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          SITE_URL: https://syseo0107.github.io/genrank-ai-literacy-kit
+          SITE_URL: https://uxdbea.com/genrank-ai-literacy-kit
           BASE_PATH: /genrank-ai-literacy-kit
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
