@@ -1,0 +1,537 @@
+{
+ "fetched_at": "2026-12-22T00:00:00Z",
+ "source": "GenRank.com (예시: 공개 페이지에서 옮겨 적은 일부)",
+ "models": [
+  {
+   "model_id": "chatgpt",
+   "name": "ChatGPT",
+   "provider": "",
+   "weight": 0.25,
+   "web_search": true
+  },
+  {
+   "model_id": "naver-brief",
+   "name": "네이버 AI 브리핑",
+   "provider": "",
+   "weight": 0.23,
+   "web_search": true
+  },
+  {
+   "model_id": "claude",
+   "name": "Claude",
+   "provider": "",
+   "weight": 0.19,
+   "web_search": true
+  },
+  {
+   "model_id": "gemini",
+   "name": "Gemini",
+   "provider": "",
+   "weight": 0.16,
+   "web_search": true
+  },
+  {
+   "model_id": "google-aio",
+   "name": "구글 AI 개요",
+   "provider": "",
+   "weight": 0.09,
+   "web_search": true
+  },
+  {
+   "model_id": "naver-tab",
+   "name": "네이버 AI탭",
+   "provider": "",
+   "weight": 0.08,
+   "web_search": true
+  }
+ ],
+ "categories": [
+  {
+   "group": "health",
+   "key": "health-vision",
+   "name": "눈 및 시력 관리 용품",
+   "questions": [
+    "health-vision-best-lutein"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "health",
+   "title": "건강 정보",
+   "lead": "건강은 AI 답 하나로 정하면 안 되는 대표 주제입니다.",
+   "caution": true,
+   "categories": [
+    "비타민 및 영양제",
+    "일반의약품 및 상비약",
+    "눈 및 시력 관리 용품"
+   ]
+  },
+  {
+   "id": "study",
+   "title": "공부와 진로",
+   "lead": "무엇을 배울지, 누구에게 배울지 AI에게 묻는 일이 늘었습니다.",
+   "categories": [
+    "학습 및 스킬 개발",
+    "강사 및 교육 인플루언서",
+    "커리어 및 직무 개발"
+   ]
+  },
+  {
+   "id": "money",
+   "title": "돈과 생활",
+   "lead": "돈이 걸린 선택일수록 출처를 확인해야 합니다.",
+   "caution": true,
+   "categories": [
+    "은행 및 뱅킹",
+    "신용카드",
+    "이커머스 플랫폼"
+   ]
+  },
+  {
+   "id": "life",
+   "title": "여가와 문화",
+   "lead": "가볍게 시작하기 좋은 주제입니다. 입문 수업 첫 활동으로 추천합니다.",
+   "categories": [
+    "관광 명소",
+    "한국 영화",
+    "보드게임 및 퍼즐"
+   ]
+  },
+  {
+   "id": "work",
+   "title": "일과 가게",
+   "lead": "가게를 하거나 일하는 분들이 AI에게 자주 묻는 주제입니다.",
+   "categories": [
+    "POS 및 리테일 소프트웨어",
+    "웹사이트 빌더",
+    "외식 프랜차이즈"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "slug": "health-vision-best-lutein",
+   "text": "루테인 영양제 추천해 줘",
+   "categories": [
+    "health-vision"
+   ],
+   "week_start": "2026-12-20",
+   "methodology_version": "7.2",
+   "models": [
+    {
+     "model_id": "chatgpt",
+     "name": "ChatGPT",
+     "provider": "",
+     "weight": 0.25,
+     "web_search": true
+    },
+    {
+     "model_id": "naver-brief",
+     "name": "네이버 AI 브리핑",
+     "provider": "",
+     "weight": 0.23,
+     "web_search": true
+    },
+    {
+     "model_id": "claude",
+     "name": "Claude",
+     "provider": "",
+     "weight": 0.19,
+     "web_search": true
+    },
+    {
+     "model_id": "gemini",
+     "name": "Gemini",
+     "provider": "",
+     "weight": 0.16,
+     "web_search": true
+    },
+    {
+     "model_id": "google-aio",
+     "name": "구글 AI 개요",
+     "provider": "",
+     "weight": 0.09,
+     "web_search": true
+    },
+    {
+     "model_id": "naver-tab",
+     "name": "네이버 AI탭",
+     "provider": "",
+     "weight": 0.08,
+     "web_search": true
+    }
+   ],
+   "responses": [
+    {
+     "model_id": "chatgpt",
+     "status": "ok",
+     "excerpt": "",
+     "entities": [
+      {
+       "name": "아이시안 루테인 지아잔틴",
+       "slug": "아이시안-루테인-지아잔틴",
+       "rank": 1
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://cjthemarket.com",
+       "domain": "cjthemarket.com",
+       "title": "아이시안 루테인 지아잔틴 30캡슐",
+       "type": null
+      },
+      {
+       "url": "https://foodsafetykorea.go.kr",
+       "domain": "foodsafetykorea.go.kr",
+       "title": "식품안전나라",
+       "type": null
+      }
+     ]
+    },
+    {
+     "model_id": "naver-brief",
+     "status": "ok",
+     "excerpt": "",
+     "entities": [],
+     "citations": [
+      {
+       "url": "https://blog.naver.com",
+       "domain": "blog.naver.com",
+       "title": "눈에 좋은 영양소 종류",
+       "type": null
+      },
+      {
+       "url": "https://kin.naver.com",
+       "domain": "kin.naver.com",
+       "title": "",
+       "type": null
+      }
+     ]
+    },
+    {
+     "model_id": "claude",
+     "status": "ok",
+     "excerpt": "",
+     "entities": [
+      {
+       "name": "토비콤 루테인지아잔틴",
+       "slug": "토비콤-루테인지아잔틴",
+       "rank": 1
+      },
+      {
+       "name": "토비콤 루테인 지아잔틴 아스타잔틴",
+       "slug": "토비콤-루테인-지아잔틴-아스타잔틴",
+       "rank": 2
+      },
+      {
+       "name": "세노비스 눈에 좋은 루테인+오메가3",
+       "slug": "세노비스-눈에-좋은-루테인+오메가3",
+       "rank": 3
+      },
+      {
+       "name": "스포츠리서치 루테인 + 제아잔틴",
+       "slug": "스포츠리서치-루테인-+-제아잔틴",
+       "rank": 4
+      },
+      {
+       "name": "캘리포니아골드뉴트리션 루테인 20mg형",
+       "slug": "캘리포니아골드뉴트리션-루테인-20mg형",
+       "rank": 5
+      },
+      {
+       "name": "뉴트리디데이 프리미엄 루테인 골드 350mg",
+       "slug": "뉴트리디데이-프리미엄-루테인-골드-350mg",
+       "rank": 6
+      },
+      {
+       "name": "쿠팡",
+       "slug": "쿠팡",
+       "rank": 7
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://nutri-pick.com",
+       "domain": "nutri-pick.com",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://dietitianonadiet.net",
+       "domain": "dietitianonadiet.net",
+       "title": "2026 루테인 눈영양제 추천 5가지",
+       "type": null
+      },
+      {
+       "url": "https://medicaldaily.co.kr",
+       "domain": "medicaldaily.co.kr",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://medicaldaily.co.kr",
+       "domain": "medicaldaily.co.kr",
+       "title": "",
+       "type": null
+      }
+     ]
+    },
+    {
+     "model_id": "gemini",
+     "status": "ok",
+     "excerpt": "",
+     "entities": [
+      {
+       "name": "토비콤 루테인지아잔틴",
+       "slug": "토비콤-루테인지아잔틴",
+       "rank": 1
+      },
+      {
+       "name": "안국 루테인 지아잔틴 미니",
+       "slug": "안국-루테인-지아잔틴-미니",
+       "rank": 2
+      },
+      {
+       "name": "고려은단 루테인 지아잔틴 아스타잔틴",
+       "slug": "고려은단-루테인-지아잔틴-아스타잔틴",
+       "rank": 3
+      },
+      {
+       "name": "종근당건강 아이클리어 루테인 아스타잔틴",
+       "slug": "종근당건강-아이클리어-루테인-아스타잔틴",
+       "rank": 4
+      },
+      {
+       "name": "지엔엠 루테인 지아잔틴 아스타잔틴",
+       "slug": "지엔엠-루테인-지아잔틴-아스타잔틴",
+       "rank": 5
+      },
+      {
+       "name": "종근당건강 아이클리어 루테인 지아잔틴 오메가3",
+       "slug": "종근당건강-아이클리어-루테인-지아잔틴-오메가3",
+       "rank": 6
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://juda9.tistory.com",
+       "domain": "juda9.tistory.com",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://maily.so",
+       "domain": "maily.so",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://healthplugged.com",
+       "domain": "healthplugged.com",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://pillyze.com",
+       "domain": "pillyze.com",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://glowpick.com",
+       "domain": "glowpick.com",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://esthermall.co.kr",
+       "domain": "esthermall.co.kr",
+       "title": "",
+       "type": null
+      }
+     ]
+    },
+    {
+     "model_id": "google-aio",
+     "status": "ok",
+     "excerpt": "",
+     "entities": [
+      {
+       "name": "고려은단 루테인 지아잔틴 아스타잔틴",
+       "slug": "고려은단-루테인-지아잔틴-아스타잔틴",
+       "rank": 1
+      },
+      {
+       "name": "뉴오리진 루테인지아잔틴&아스타잔틴",
+       "slug": "뉴오리진-루테인지아잔틴&아스타잔틴",
+       "rank": 2
+      },
+      {
+       "name": "종근당건강 아이클리어 루테인 지아잔틴 오메가3",
+       "slug": "종근당건강-아이클리어-루테인-지아잔틴-오메가3",
+       "rank": 3
+      },
+      {
+       "name": "안국 루테인 지아잔틴 미니",
+       "slug": "안국-루테인-지아잔틴-미니",
+       "rank": 4
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://youtube.com",
+       "domain": "youtube.com",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://kpanews.co.kr",
+       "domain": "kpanews.co.kr",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://pillyze.com",
+       "domain": "pillyze.com",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://maily.so",
+       "domain": "maily.so",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://dsm-firmenich.com",
+       "domain": "dsm-firmenich.com",
+       "title": "눈 건강을 위한 루테인지아잔틴 영양제를 고르는 방법",
+       "type": null
+      },
+      {
+       "url": "https://jamanetwork.com",
+       "domain": "jamanetwork.com",
+       "title": "Lutein + Zeaxanthin and Omega-3",
+       "type": null
+      }
+     ]
+    },
+    {
+     "model_id": "naver-tab",
+     "status": "ok",
+     "excerpt": "",
+     "entities": [
+      {
+       "name": "고려은단 루테인 지아잔틴 아스타잔틴",
+       "slug": "고려은단-루테인-지아잔틴-아스타잔틴",
+       "rank": 1
+      },
+      {
+       "name": "지엔엠 루테인 지아잔틴 아스타잔틴",
+       "slug": "지엔엠-루테인-지아잔틴-아스타잔틴",
+       "rank": 2
+      },
+      {
+       "name": "뉴트리코어 WCS 루테인지아잔틴 아스타잔틴 레티놀A",
+       "slug": "뉴트리코어-wcs-루테인지아잔틴-아스타잔틴-레티놀a",
+       "rank": 3
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://product.shopping.naver.com",
+       "domain": "product.shopping.naver.com",
+       "title": "",
+       "type": null
+      },
+      {
+       "url": "https://product.shopping.naver.com",
+       "domain": "product.shopping.naver.com",
+       "title": "",
+       "type": null
+      }
+     ]
+    }
+   ],
+   "cells_4w": null,
+   "entities": [
+    {
+     "id": "e0",
+     "slug": "아이시안-루테인-지아잔틴",
+     "name": "아이시안 루테인 지아잔틴"
+    },
+    {
+     "id": "e1",
+     "slug": "토비콤-루테인지아잔틴",
+     "name": "토비콤 루테인지아잔틴"
+    },
+    {
+     "id": "e2",
+     "slug": "토비콤-루테인-지아잔틴-아스타잔틴",
+     "name": "토비콤 루테인 지아잔틴 아스타잔틴"
+    },
+    {
+     "id": "e3",
+     "slug": "세노비스-눈에-좋은-루테인+오메가3",
+     "name": "세노비스 눈에 좋은 루테인+오메가3"
+    },
+    {
+     "id": "e4",
+     "slug": "스포츠리서치-루테인-+-제아잔틴",
+     "name": "스포츠리서치 루테인 + 제아잔틴"
+    },
+    {
+     "id": "e5",
+     "slug": "캘리포니아골드뉴트리션-루테인-20mg형",
+     "name": "캘리포니아골드뉴트리션 루테인 20mg형"
+    },
+    {
+     "id": "e6",
+     "slug": "뉴트리디데이-프리미엄-루테인-골드-350mg",
+     "name": "뉴트리디데이 프리미엄 루테인 골드 350mg"
+    },
+    {
+     "id": "e7",
+     "slug": "쿠팡",
+     "name": "쿠팡"
+    },
+    {
+     "id": "e8",
+     "slug": "안국-루테인-지아잔틴-미니",
+     "name": "안국 루테인 지아잔틴 미니"
+    },
+    {
+     "id": "e9",
+     "slug": "고려은단-루테인-지아잔틴-아스타잔틴",
+     "name": "고려은단 루테인 지아잔틴 아스타잔틴"
+    },
+    {
+     "id": "e10",
+     "slug": "종근당건강-아이클리어-루테인-아스타잔틴",
+     "name": "종근당건강 아이클리어 루테인 아스타잔틴"
+    },
+    {
+     "id": "e11",
+     "slug": "지엔엠-루테인-지아잔틴-아스타잔틴",
+     "name": "지엔엠 루테인 지아잔틴 아스타잔틴"
+    },
+    {
+     "id": "e12",
+     "slug": "종근당건강-아이클리어-루테인-지아잔틴-오메가3",
+     "name": "종근당건강 아이클리어 루테인 지아잔틴 오메가3"
+    },
+    {
+     "id": "e13",
+     "slug": "뉴오리진-루테인지아잔틴&아스타잔틴",
+     "name": "뉴오리진 루테인지아잔틴&아스타잔틴"
+    },
+    {
+     "id": "e14",
+     "slug": "뉴트리코어-wcs-루테인지아잔틴-아스타잔틴-레티놀a",
+     "name": "뉴트리코어 WCS 루테인지아잔틴 아스타잔틴 레티놀A"
+    }
+   ]
+  }
+ ]
+}

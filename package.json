@@ -1,0 +1,13 @@
+{
+  "name": "genrank-ai-literacy-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "같은 질문, AI 6곳의 다른 답 — GenRank.com 데이터로 만드는 AI 리터러시 수업 활동지",
+  "scripts": {
+    "fetch": "node --env-file=.env scripts/fetch-data.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "engines": { "node": ">=20.6" }
+}
