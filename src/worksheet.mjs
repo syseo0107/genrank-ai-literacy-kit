@@ -84,7 +84,7 @@ export function analyze(q) {
 export function summaryChips(a) {
   const chips = [
     `AI ${a.answered.length}곳이 답함`,
-    a.firsts.length > 1 ? `1위가 ${a.firsts.length}가지로 갈림` : (a.firsts.length === 1 ? '1위가 모두 같음' : '이름을 댄 AI 없음'),
+    a.firsts.length > 1 ? `1위가 ${a.firsts.length}가지로 갈림` : (a.firsts.length === 1 ? '이름을 댄 AI의 1위가 모두 같음' : '이름을 댄 AI 없음'),
     a.noNames.length ? `이름을 하나도 안 댄 AI ${a.noNames.length}곳` : null,
     `출처 ${a.allCites.length}개`,
   ].filter(Boolean);
@@ -178,8 +178,9 @@ ${a.answered.map(s => `<tr><th scope="row">${esc(s.name)}</th><td class="num">${
 export function worksheetAdv(q, a, kind) {
   const t = a.trend;
   const trendBlock = t ? `<p>이번 주 가장 많은 AI가 말한 이름은 <strong>${esc(t.name)}</strong>입니다. 최근 4주(${esc(t.from)}~${esc(t.to)}) 동안 같은 질문을 여러 번 했을 때 이 이름이 나온 횟수입니다.</p>
-<table class="ws-table"><thead><tr><th scope="col">AI 서비스</th><th scope="col">물어본 횟수</th><th scope="col">이 이름이 나온 횟수</th></tr></thead><tbody>
-${t.rows.map(r => `<tr><th scope="row">${esc(r.name)}</th><td class="num">${r.trials}</td><td class="num">${r.mentions}</td></tr>`).join('')}</tbody></table>
+<table class="ws-table wide"><thead><tr><th scope="col">AI 서비스</th>${t.rows.map(r => `<th scope="col">${esc(r.name)}</th>`).join('')}</tr></thead><tbody>
+<tr><th scope="row">물어본 횟수</th>${t.rows.map(r => `<td class="num">${r.trials}</td>`).join('')}</tr>
+<tr><th scope="row">이 이름이 나온 횟수</th>${t.rows.map(r => `<td class="num">${r.mentions}</td>`).join('')}</tr></tbody></table>
 <p class="q">같은 AI에게 같은 질문을 해도 답이 늘 같은가요? 표에서 근거를 찾아 적어 보세요.</p>${line(2)}`
     : `<p class="q">같은 AI에게 같은 질문을 일주일 뒤에 다시 하면 답이 같을까요? 예상과 이유를 적어 보세요.</p>${line(2)}`;
   return `${head(q, a, '심화', '실험하고 판단하기', 45)}${caution(kind)}

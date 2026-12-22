@@ -36,7 +36,10 @@ async function api(path, params = {}) {
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
 const topics = JSON.parse(await readFile(new URL('../data/topics.json', import.meta.url), 'utf8'));
-const models = (await api('/models')).models;
+// 수업에서 알아보기 쉽게 모델 이름 대신 서비스 이름을 붙인다
+const LABELS = [[/naver.*brief/i, '네이버 AI 브리핑'], [/naver.*tab/i, '네이버 AI탭'], [/google.*overview/i, '구글 AI 개요'], [/gpt|openai/i, 'ChatGPT'], [/claude|anthropic/i, 'Claude'], [/gemini/i, 'Gemini']];
+const label = m => (LABELS.find(([re]) => re.test(`${m.name} ${m.provider} ${m.model_id}`)) || [, m.name])[1];
+const models = (await api('/models')).models.map(m => ({ ...m, model_name: m.name, name: label(m) }));
 console.log('AI 서비스:', models.map(m => m.name).join(', '));
 
 const categories = [];
@@ -73,7 +76,7 @@ const slim = results.map(r => ({
   categories: r.question.categories,
   week_start: r.week_start,
   methodology_version: r.methodology_version,
-  models: r.models.map(m => ({ model_id: m.model_id, name: m.name, provider: m.provider, weight: m.weight, web_search: m.web_search })),
+  models: r.models.map(m => ({ model_id: m.model_id, name: label(m), model_name: m.name, provider: m.provider, weight: m.weight, web_search: m.web_search })),
   responses: r.responses.map(x => ({
     model_id: x.model_id,
     status: x.status,

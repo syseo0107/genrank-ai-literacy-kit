@@ -101,6 +101,9 @@ a:hover { color: var(--accent); }
 .ws-table tbody th { font-weight: 600; white-space: nowrap; }
 .ws-table td.num { text-align: right; font-variant-numeric: tabular-nums; width: 6em; }
 .ws-table tr { break-inside: avoid; }
+.ws-table.wide td.num { width: auto; text-align: center; }
+.ws-table.wide thead th { font-size: 12px; text-align: center; }
+@media (max-width: 560px) { .ws-table.wide { display: block; overflow-x: auto; } }
 .ws-table.exp td { height: 34px; }
 .ws-table.exp tbody th { white-space: normal; font-weight: 400; width: 50%; }
 .ln { display: block; border-bottom: 1px solid #8a93a3; height: 30px; }
