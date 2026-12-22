@@ -2,14 +2,17 @@ name: GitHub Pages 배포
 on:
   push:
     branches: [main]
+  schedule:
+    # 매주 화요일 09:17 (KST). GenRank.com 한국 지수는 일요일에 측정하고 하루 이틀 뒤 확정된다.
+    - cron: '17 0 * * 2'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,6 +21,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: 이번 주 데이터 받기 (예약 실행·수동 실행 때만)
+        if: github.event_name != 'push'
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          if [ -z "$GENRANK_API_KEY" ]; then echo "GENRANK_API_KEY 시크릿이 없어 데이터를 그대로 둡니다."; exit 0; fi
+          npm run fetch:ci
+          if ! git diff --quiet -- data/questions.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/questions.json
+            git commit -m "주간 데이터 갱신 (GenRank.com)"
+            git push
+          fi
       - run: npm test
       - run: npm run build
         env:

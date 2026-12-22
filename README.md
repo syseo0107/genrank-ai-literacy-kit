@@ -50,7 +50,7 @@ npm test                    # 분석 규칙 확인
 
 - `data/questions.json`이 없으면 `data/sample.json`(공개 페이지에서 옮겨 적은 질문 1개)으로 미리보기를 만들고, 검색엔진에 노출하지 않습니다.
 - API 키는 `.env`에만 두며 저장소에 올리지 않습니다. 사이트는 미리 받아 둔 데이터로 만든 정적 페이지라서, 방문자가 늘어도 API를 부르지 않습니다.
-- GenRank.com 순위는 일주일에 한 번 바뀌므로 `npm run fetch`는 주 1회면 됩니다.
+- GenRank.com 순위는 일주일에 한 번 바뀝니다. 저장소에 `GENRANK_API_KEY` 시크릿을 넣어 두면 GitHub Actions가 매주 화요일 오전에 새 데이터를 받아 다시 배포합니다. Actions 화면에서 "Run workflow"로 바로 돌릴 수도 있습니다.
 
 ## 구조
 
