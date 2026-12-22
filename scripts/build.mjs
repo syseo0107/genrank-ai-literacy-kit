@@ -20,7 +20,7 @@ for (const c of data.categories) for (const s of c.questions) groupOf.set(s, { g
 const kindOf = g => (g?.id === 'health' ? 'health' : g?.id === 'money' ? 'money' : '');
 
 const FONT = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">';
-const page = ({ title, desc, path, body, jsonld = '' }) => fixPaths(`<!DOCTYPE html>
+const page = ({ title, desc, shareDesc = '', path, body, jsonld = '' }) => fixPaths(`<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -29,10 +29,19 @@ const page = ({ title, desc, path, body, jsonld = '' }) => fixPaths(`<!DOCTYPE h
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${path}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
+<meta property="og:description" content="${esc(shareDesc || desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 리터러시 실습 키트">
+<meta property="og:image" content="${SITE}/og.png?v=1">
+<meta property="og:image:secure_url" content="${SITE}/og.png?v=1">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="같은 질문, AI 6곳의 다른 답 — 실제 데이터로 만드는 수준별 수업 활동지">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${SAMPLE ? '<meta name="robots" content="noindex">' : ''}
 ${FONT}
 <link rel="stylesheet" href="/style.css">
@@ -116,6 +125,7 @@ const groupsHtml = data.groups.map(g => {
 }).join('');
 
 const index = page({
+  shareDesc: 'ChatGPT·네이버 AI 등 6곳이 같은 질문에 어떻게 다르게 답했는지 실제 데이터로 보고, 입문·기본·심화 수업 활동지를 바로 인쇄하세요.',
   title: 'AI 리터러시 실습 키트 — 같은 질문, AI 6곳의 다른 답',
   desc: '같은 질문에 ChatGPT, Claude, Gemini, 네이버 AI 등 6곳이 어떻게 다르게 답하는지 실제 데이터로 보여 주고, 입문·기본·심화 수업 활동지를 바로 인쇄할 수 있는 강사·교사용 도구입니다.',
   path: '/',
@@ -138,6 +148,8 @@ await writeFile(new URL('dist/index.html', root), index);
 // ---------- 부속 파일 ----------
 await copyFile(new URL('src/style.css', root), new URL('dist/style.css', root));
 await copyFile(new URL('src/page.js', root), new URL('dist/page.js', root));
+await copyFile(new URL('src/og.png', root), new URL('dist/og.png', root));
+await writeFile(new URL('dist/favicon.svg', root), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b1f4b"/><rect x="12" y="16" width="18" height="32" rx="4" fill="#fff"/><rect x="34" y="16" width="18" height="32" rx="4" fill="#e0115f"/></svg>');
 const urls = ['/', ...qs.map(q => `/q/${q.slug}/`)];
 await writeFile(new URL('dist/sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${(data.fetched_at || '').slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 await writeFile(new URL('dist/robots.txt', root), SAMPLE ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
