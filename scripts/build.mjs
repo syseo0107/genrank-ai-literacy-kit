@@ -5,6 +5,9 @@ import { esc, analyze, summaryChips, compareCards, worksheetBasic, worksheetMid,
 
 const root = new URL('../', import.meta.url);
 const SITE = (process.env.SITE_URL || process.env.URL || 'https://ai-literacy-kit.netlify.app').replace(/\/$/, '');
+// GitHub Pages처럼 하위 경로에서 열릴 때: BASE_PATH=/저장소이름
+const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
+const fixPaths = html => BASE ? html.replace(/(href|src)="\/(?!\/)/g, `$1="${BASE}/`) : html;
 const exists = p => access(new URL(p, root)).then(() => true, () => false);
 
 const real = await exists('data/questions.json');
@@ -17,7 +20,7 @@ for (const c of data.categories) for (const s of c.questions) groupOf.set(s, { g
 const kindOf = g => (g?.id === 'health' ? 'health' : g?.id === 'money' ? 'money' : '');
 
 const FONT = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">';
-const page = ({ title, desc, path, body, jsonld = '' }) => `<!DOCTYPE html>
+const page = ({ title, desc, path, body, jsonld = '' }) => fixPaths(`<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -45,7 +48,7 @@ ${body}
 <p>이 사이트는 어떤 제품이나 서비스도 추천하지 않습니다. AI 답을 비교하고 확인하는 연습을 돕습니다. 활동지에는 개인정보를 적거나 저장하지 않습니다.</p>
 </div></footer>
 </body>
-</html>`;
+</html>`);
 
 const qs = data.questions.filter(q => groupOf.has(q.slug));
 const stats = new Map(qs.map(q => [q.slug, analyze(q)]));

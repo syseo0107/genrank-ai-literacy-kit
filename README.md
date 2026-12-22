@@ -2,7 +2,7 @@
 
 **같은 질문, AI 6곳의 다른 답.** GenRank.com이 매주 ChatGPT·네이버 AI 브리핑·Claude·Gemini·구글 AI 개요·네이버 AI탭에 똑같이 던지는 질문과 그 답을 가져와, 강사·교사가 바로 인쇄해 쓰는 **AI 리터러시 수업 활동지**로 바꿔 줍니다.
 
-- 배포 주소: (배포 후 기입)
+- 배포 주소: https://syseo0107.github.io/genrank-ai-literacy-kit/ (GitHub Pages, `main`에 올리면 자동 배포)
 - 데이터 출처: [GenRank.com](https://www.genrank.com/ko-kr)
 
 ## 왜 만들었나
